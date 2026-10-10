@@ -1,87 +1,34 @@
-# DbmsProjectFix
-
-## Clone the Repository
-
-```bash
-git clone https://github.com/Shruti160206/PersonalFinanceTrackerDBMSproject.git
-cd PersonalFinanceTrackerDBMSproject
-```
-
+# Personal Finance Tracker
+ 
+A full-stack web application for tracking personal spending, setting monthly category budgets, and getting automatic alerts when you overspend. It is built with **Flask** and **MySQL**, and much of the business logic lives in the database itself: **triggers** generate budget alerts, and a **stored procedure** computes the dashboard summary.
+ 
 ---
-
-## Create and Activate Virtual Environment
-
-Create a virtual environment:
-
-```bash
-python3 -m venv venv
-```
-
-Activate the virtual environment:
-
-### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-If virtual environment activation fails on Windows, run:
-
-```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
-```
-
-Then activate the virtual environment again:
-
-```bash
-venv\Scripts\activate
-```
-
-### macOS / Linux
-
-```bash
-source venv/bin/activate
-```
-
+ 
+## Features
+ 
+- **User accounts:** registration and login, with passwords hashed using bcrypt and sessions managed by Flask-Login.
+- **Transactions:** add and delete expenses by category and date, with a filterable transaction history.
+- **Monthly budgets:** set a spending limit per category for any month and year.
+- **Automatic budget alerts:** a MySQL trigger creates a notification as soon as spending in a category exceeds its budget. A second trigger confirms when spending is back within the limit after a transaction is deleted.
+- **Dashboard:** shows this month's total spending, the number of alerts, and the five most recent transactions. The summary comes from the `GetDashboardSummary` stored procedure.
+- **Notifications centre:** lists unread alerts first and marks them as read once viewed.
 ---
-
-## Install Dependencies
-
-```bash
-python3 -m pip install -r requirements.txt
-```
-
+ 
+## Tech Stack
+ 
+| Layer    | Technology |
+|----------|------------|
+| Backend  | Python, Flask, Flask-RESTful, Flask-Login, Flask-Bcrypt |
+| ORM      | SQLAlchemy (Flask-SQLAlchemy), PyMySQL |
+| Database | MySQL (triggers, stored procedures, constraints, indexes) |
+| Frontend | HTML (Jinja2 templates), CSS, JavaScript (Fetch API) |
+ 
 ---
-
-## Environment Configuration
-
-Create a `.env` file in the project root directory.
-
-Copy the contents of `.env.example` into `.env` and update the database credentials:
-
-```env
-DB_PASSWORD=your_mysql_root_password
 ```
-
----
-
-## Database Configuration
-
-1. Install MySQL Workbench.
-2. Update the database configuration in the `.env` file.
-
-### Initialize the Database
-
-Run the following script to initialize the database:
-
-```bash
-python3 scripts/initialize_db.py
+Users ──< Transactions >── TransactionCategories
+  │                               │
+  ├──< Budgets >──────────────────┘
+  │
+  └──< Notifications
 ```
-
----
-
-## Run the Backend Server
-
-```bash
-python3 app.py
-```
+ 
